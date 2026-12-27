@@ -26,7 +26,7 @@ The original user-provided file is stored at
 
 From the repository root:
 
-    python3 scripts/pal_edit.py assets/Vatista-original.pal palettes/madoka-v8-candidates.json --output build/Vatista-Madoka-V8-candidate.pal
+    python3 scripts/pal_edit.py Vatista-original.pal palettes/madoka-v8-candidates.json --output build/Vatista-Madoka-V8-candidate.pal
 
 No dependencies need to be installed.
 
