@@ -1,19 +1,34 @@
 # UNI2 Palette Scripts
 
-Python tools for editing indexed palette files used by UNDER NIGHT IN-BIRTH II Sys:Celes.
+Python tools for inspecting and editing indexed palette files used by
+UNDER NIGHT IN-BIRTH II Sys:Celes.
 
 ## Requirements
 
 - Python 3.10+
 - No third-party dependencies
 
+## Vatista PAL format
+
+The supplied original Vatista palette is 1,176 bytes:
+
+- 20-byte header
+- 256 palette entries, 4 bytes each (RGBA)
+- 132 bytes of trailing metadata
+
+The editor preserves the header, trailing metadata, every unselected entry,
+and the fourth byte of each selected entry.
+
+The original user-provided file is stored at
+\`assets/Vatista-original.pal\`.
+
 ## Generate a palette
 
-    python3 scripts/pal_edit.py original.pal palettes/madoka-v8-candidates.json --output vatista-madoka-v8.pal
+From the repository root:
 
-The script defaults to a 20-byte header and 4-byte RGBA entries. Confirm those
-assumptions against the source PAL file; override them with --header-size and
---channel-order when necessary.
+    python3 scripts/pal_edit.py assets/Vatista-original.pal palettes/madoka-v8-candidates.json --output build/Vatista-Madoka-V8-candidate.pal
+
+No dependencies need to be installed.
 
 ## Mapping JSON
 
@@ -27,15 +42,25 @@ The mapping contains zero-based palette indices and RGB hex colors:
       }
     }
 
-Only the three color channels are changed. The fourth channel is preserved.
-The script validates index bounds and verifies the output structure.
+Change the JSON to refine the palette; do not edit the Python script for
+ordinary color adjustments.
 
-## Important
+## Important: candidate mapping
 
-The included Madoka V8 map is experimental. Palette indices have not yet been
-verified as belonging exclusively to particular body parts. An index may be
-shared by hair, skin, clothing, effects, or animation frames. Test in-game and
-refine the JSON mapping using the diagnostic atlas. Do not treat candidate
-indices as confirmed semantic regions.
+The Madoka V8 mapping is still experimental. Its indices have not yet been
+confirmed against each region in Vatista's diagnostic atlas. A palette index
+may be shared by different body parts, effects, or animation frames. Do not
+treat the current candidate map as a finished recolor.
 
-The tool edits palette data; it does not automatically identify sprite regions.
+The editor changes indexed palette colors; it does not infer sprite regions
+or determine which indices belong to the dress, hair, skin, or accessories.
+
+## Verification
+
+After generation, the script checks that:
+
+- The output size is unchanged.
+- The 20-byte header is unchanged.
+- The 132-byte trailing metadata is unchanged.
+- Unselected palette entries are unchanged.
+- The fourth byte of each selected RGBA entry is unchanged.
